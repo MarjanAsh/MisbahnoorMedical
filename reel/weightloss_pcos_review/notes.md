@@ -1,12 +1,13 @@
 # Weight loss + PCOS patient review: 1-minute reel
 
 **File:** `reel/misbahnoor_weightloss_pcos_review_reel.mp4`
-- 1080×1920, 30 fps, 58.6 s, H.264 at 7.6 Mbps.
+- 1080×1920, 30 fps, 58.6 s, H.264 at 11.5 Mbps.
 - AAC 48 kHz, −14 LUFS, −1.5 dBTP.
 
 **Source:** iPhone portrait clip, 107.9 s, HEVC 10-bit HLG HDR.
 - Tone-mapped to SDR with zscale and mobius.
-- Rotated to 1620×2880, then graded (see `scripts/grade.txt`).
+- Kept at the full 2160×3840, graded (see `scripts/grade.txt`), reframed to 1080×1920 from 4K, so every punch-in is a downscale, never an upscale.
+- CAS sharpening runs after the reframe.
 
 Same look as the patient-review reel v3:
 - word-by-word captions with blue keywords;
@@ -43,6 +44,11 @@ Same look as the patient-review reel v3:
 
 ## Graphics
 
+- **Urdu translation** (`urdu.py`): one line at a time in Nastaliq, on a navy bar under the Roman-Urdu captions, for the whole conversation (29 lines).
+  - Font: Noto Nastaliq Urdu (OFL, `scripts/NOTO_NASTALIQ_OFL.txt`), shaped with raqm/HarfBuzz.
+  - Each line starts on its first spoken word.
+- **Layout:** chips sit above the captions (y 1252) so the Urdu bar (y 1525) has the bottom slot.
+
 - **Icons:** Microsoft Fluent Emoji 3D renders (MIT licence, `scripts/FLUENT_LICENSE.txt`). They replace every emoji glyph: chips, stat tiles, checklist, end card and the ticker's phone icon.
 - **B-roll:**
   - stock clips from the MNMC weight-loss reel (scale, diet plate, measuring tape), shown as rounded cards over a blurred copy of themselves;
@@ -75,12 +81,13 @@ From a work dir holding `edl.json`:
 2. `words.py`
 3. `make_ass.py`
 4. `assets.py`
-5. `ticker.py`
-6. `sfx.py`
-7. `music.py`
-8. `aroll.py`
-9. `clean_voice.py`
-10. `voice2.py`
-11. `mix.py`
-12. `build.py`
-13. `deliver.sh`
+5. `urdu.py`
+6. `ticker.py`
+7. `sfx.py`
+8. `music.py`
+9. `aroll.py` (from the 4K working copy)
+10. `clean_voice.py`
+11. `voice2.py`
+12. `mix.py`
+13. `build.py`
+14. `deliver.sh`

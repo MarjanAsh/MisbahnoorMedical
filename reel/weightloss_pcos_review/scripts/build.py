@@ -1,5 +1,5 @@
 """Video build for the 1-minute weight-loss / PCOS patient review (same look as the patient-review reel v3).
-A-roll graded (denoise, levels, soft S-curve, vibrance, CAS sharpening); a shot plan per speaker (doctor close-up
+A-roll from the 4K source, graded (denoise, levels, soft S-curve, vibrance), reframed to 1080x1920 and sharpened (CAS); a shot plan per speaker (doctor close-up
 when he asks, two-shot / patient side when she answers) with eased punch-ins and a 3-frame blend on every trim;
 hook: desaturated + vignette with a slow push for the doubt line, a flash and punch-in for the result.
 Then B-roll cards, clinic photo card, end card, light leaks, grain, chips, checklist, ASS graphics, 3D icons,
@@ -11,6 +11,8 @@ edl = json.load(open(f"{W}/edl.json")); tl = json.load(open(f"{W}/timeline.json"
 HOOK, END, TOTAL = tl["HOOK"], tl["END"], tl["TOTAL"]
 TICKER_Y = 222
 GRADE = open(f"{W}/../grade.txt").read().strip()
+SHARP = "cas=strength=0.55"                       # sharpened after the 4K -> 1080 reframe, where it counts
+GRADE = ",".join(x for x in GRADE.split(",") if not x.startswith("cas="))
 def dur(p): return round((p["src_out"] - p["src_in"]) * 30) / 30
 SEC = {}
 for p in edl:
@@ -41,11 +43,11 @@ Z, FX, FY = expr(0), expr(1), expr(2)
 zoom_t = [t for t, _, r in PLAN[1:] if 0 < r < 0.5 and abs(t - H2) > 0.2]
 cuts = [p["out_in"] for p in edl[1:]]
 micro = [c for c in cuts if min(abs(c - z) for z in zoom_t) > 0.10 and abs(c - H2) > 0.05 and abs(c - HOOK) > 0.05]
-mb = "+".join([f"between(t,{t-0.03:.3f},{t+0.17:.3f})" for t in zoom_t] + [f"between(t,{c-0.04:.3f},{c+0.04:.3f})" for c in micro])
+mb = "+".join(f"between(t,{c-0.04:.3f},{c+0.04:.3f})" for c in micro)    # blend only trims with no shot change: no ghosting on punch-ins
 print(f"{len(PLAN)} shot changes, {len(cuts)} cuts, {len(micro)} blended trims")
 
 inputs = ["-i", f"{W}/aroll.mp4"]
-fc = [f"[0:v]fps=30,setsar=1,{GRADE},zoompan=z='{Z}':x='(iw-iw/zoom)*({FX})':y='(ih-ih/zoom)*({FY})':d=1:s=1080x1920:fps=30,"
+fc = [f"[0:v]fps=30,setsar=1,{GRADE},zoompan=z='{Z}':x='(iw-iw/zoom)*({FX})':y='(ih-ih/zoom)*({FY})':d=1:s=1080x1920:fps=30,{SHARP},"
       f"tmix=frames=3:weights='1 2 1':enable='{mb}',"
       f"eq=saturation=0.30:contrast=1.06:brightness=-0.025:enable='lt(t,{H2:.3f})',vignette=angle=PI/4.2:enable='lt(t,{H2:.3f})'[b0]"]
 cur = "b0"; k = 1
@@ -67,7 +69,7 @@ fc.append(f"[{k}:v]fps=30,scale=1296:2304,zoompan=z='1.0+0.06*in/{int(ED*30)}':x
 fc.append("[main][end]concat=n=2:v=1:a=0,format=gbrp[cat]")
 inputs += ["-i", f"{A}/leak.mp4"]
 fc.append(f"[{k}:v]scale=1080:1920:flags=bicubic,format=gbrp[lk];[cat][lk]blend=all_mode=screen:all_opacity=0.7:shortest=1,"
-          f"noise=alls=3:allf=t,format=yuv420p[g0]"); k += 1
+          f"noise=alls=2:allf=t,format=yuv420p[g0]"); k += 1
 cur = "g0"
 for i, ch in enumerate(tl["chips"]):
     inputs += ["-i", f"{A}/chip{i:02d}.mov"]
@@ -78,6 +80,9 @@ inputs += ["-i", f"{A}/checklist.mov"]
 fc.append(f"[{k}:v]setpts=PTS-STARTPTS+{cl['a']}/TB[c{k}];[{cur}][c{k}]overlay=x=0:y={cl['y']-20}:eof_action=pass:format=auto[g{k}]")
 cur = f"g{k}"; k += 1
 fc.append(f"[{cur}]ass={W}/captions.ass[s0]"); cur = "s0"
+ur = tl["urdu"]                              # Urdu (Nastaliq) translation bar under the captions (urdu.py)
+inputs += ["-i", f"{A}/urdu.mov"]
+fc.append(f"[{k}:v]setpts=PTS-STARTPTS[u{k}];[{cur}][u{k}]overlay=x=0:y={ur['y'] - ur['h'] // 2}:eof_action=pass:format=auto[su]"); cur = "su"; k += 1
 for i, it in enumerate(tl["icons"]):
     inputs += ["-i", f"{A}/ico{i:02d}.mov"]; B = it["box"] // 2 * 1
     fc.append(f"[{k}:v]setpts=PTS-STARTPTS+{it['a']}/TB[i{k}];[{cur}][i{k}]overlay=x={it['x'] - it['box'] // 2}:y={it['y'] - it['box'] // 2}:eof_action=pass:format=auto[s{k}]")

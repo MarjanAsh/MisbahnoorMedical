@@ -184,7 +184,7 @@ label(TA + 0.35, TB, py + 146, "Weight Loss  •  PCOS  •  Injection + Diet", 
 tl["whoosh"].append(TA - 0.10); tl["pop"].append(TA + 0.35)
 
 # ---------- chips (3D icon, white pill, blue check) ----------
-def chip(a, b, iname, text, check=True, y=1560):
+def chip(a, b, iname, text, check=True, y=1252):
     tl["chips"].append(dict(a=round(a, 3), b=round(b, 3), icon=iname, text=text, check=check, y=y)); tl["pop"].append(a)
 chip(at("main", "A1") + 0.10, SEC["A1"][1] - 0.08, "thought_balloon", "Shuru mein doubt tha", check=False)
 chip(at("positive", "A1b") - 0.10, SEC["A1b"][1] - 0.08, "syringe", "Injection ka positive response")
