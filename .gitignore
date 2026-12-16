@@ -8,3 +8,8 @@ reel/v3/pv*.png
 reel/v3/pv*.jpg
 reel/v3/pl*.png
 reel/v3/pl*.jpg
+
+# patient-review reel: regenerated render intermediates
+reel/patient_review/assets/*.mov
+reel/patient_review/assets/leak.mp4
+reel/patient_review/assets/*.wav

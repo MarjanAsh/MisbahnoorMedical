@@ -1,0 +1,239 @@
+{
+ "END": 80.8333,
+ "TOTAL": 85.3333,
+ "broll": [
+  {
+   "img": "gluco.png",
+   "a": 6.2,
+   "b": 9.68,
+   "push": 0.08
+  },
+  {
+   "img": "sleep.png",
+   "a": 21.4,
+   "b": 26.38,
+   "push": 0.08
+  },
+  {
+   "img": "ot.png",
+   "a": 54.8,
+   "b": 57.4,
+   "push": 0.08
+  }
+ ],
+ "cards": [
+  {
+   "file": "c_rx.mov",
+   "img": "rx_card.png",
+   "a": 29.62,
+   "b": 31.27,
+   "cw": 760,
+   "cy": 800,
+   "pan": [
+    -0.02,
+    0
+   ]
+  },
+  {
+   "file": "c_ext.mov",
+   "img": "A.png",
+   "a": 31.3,
+   "b": 34.05,
+   "cw": 640,
+   "cy": 800,
+   "pan": [
+    0,
+    0
+   ]
+  },
+  {
+   "file": "c_er.mov",
+   "img": "B.png",
+   "a": 45.4,
+   "b": 47.25,
+   "cw": 640,
+   "cy": 800,
+   "pan": [
+    0,
+    0
+   ]
+  },
+  {
+   "file": "c_in.mov",
+   "img": "D.png",
+   "a": 58.85,
+   "b": 61.02,
+   "cw": 580,
+   "cy": 800,
+   "pan": [
+    0,
+    0
+   ]
+  }
+ ],
+ "chips": [
+  {
+   "a": 4.12,
+   "b": 5.86,
+   "emoji": "🩸",
+   "text": "Sugar: dhai saal pehle diagnose",
+   "check": false,
+   "y": 1560
+  },
+  {
+   "a": 8.61,
+   "b": 9.66,
+   "emoji": "😟",
+   "text": "Pehle aaram nahi aa raha tha",
+   "check": false,
+   "y": 1560
+  },
+  {
+   "a": 12.19,
+   "b": 13.4,
+   "emoji": "🩺",
+   "text": "2 din pehle consult kiya",
+   "check": true,
+   "y": 1560
+  },
+  {
+   "a": 16.25,
+   "b": 17.0,
+   "emoji": "✅",
+   "text": "Pehle din: aaram aaya",
+   "check": true,
+   "y": 1560
+  },
+  {
+   "a": 20.01,
+   "b": 21.4,
+   "emoji": "💊",
+   "text": "Doosra din: medicine change",
+   "check": true,
+   "y": 1560
+  },
+  {
+   "a": 26.97,
+   "b": 29.3,
+   "emoji": "🙏",
+   "text": "Thankful to Doctor sahab",
+   "check": false,
+   "y": 1560
+  },
+  {
+   "a": 31.45,
+   "b": 35.9,
+   "emoji": "📍",
+   "text": "Ali Town Station, Raiwind Road",
+   "check": false,
+   "y": 1560
+  },
+  {
+   "a": 37.87,
+   "b": 39.3,
+   "emoji": "🧒",
+   "text": "Beti ka appendix",
+   "check": false,
+   "y": 1560
+  },
+  {
+   "a": 43.83,
+   "b": 45.3,
+   "emoji": "🚑",
+   "text": "Emergency situation",
+   "check": false,
+   "y": 1560
+  },
+  {
+   "a": 48.2,
+   "b": 52.95,
+   "emoji": "🩺",
+   "text": "Dr. Umar ne urgently operate kiya",
+   "check": true,
+   "y": 1560
+  },
+  {
+   "a": 57.99,
+   "b": 58.84,
+   "emoji": "👍",
+   "text": "OT dekh kar satisfied",
+   "check": true,
+   "y": 1560
+  },
+  {
+   "a": 68.83,
+   "b": 71.62,
+   "emoji": "⭐",
+   "text": "Staff aur doctors bare achay",
+   "check": true,
+   "y": 1560
+  },
+  {
+   "a": 73.72,
+   "b": 76.4,
+   "emoji": "💙",
+   "text": "Dil se satisfied",
+   "check": true,
+   "y": 1560
+  },
+  {
+   "a": 76.59,
+   "b": 79.4,
+   "emoji": "🏅",
+   "text": "Very well trained staff",
+   "check": true,
+   "y": 1560
+  }
+ ],
+ "leaks": [
+  6.2,
+  21.4,
+  31.3,
+  54.8,
+  80.833
+ ],
+ "whoosh": [
+  6.140000000000001,
+  21.34,
+  29.580000000000002,
+  31.26,
+  45.36,
+  54.739999999999995,
+  58.81,
+  80.7533
+ ],
+ "pop": [
+  0.6000000000000001,
+  4.12,
+  8.61,
+  12.19,
+  16.25,
+  20.01,
+  26.97,
+  31.45,
+  37.87,
+  43.83,
+  48.2,
+  57.99,
+  68.83,
+  73.72,
+  76.59
+ ],
+ "tick": [
+  0.22999999999999998,
+  23.15,
+  65.7
+ ],
+ "ding": [
+  23.45,
+  66.36,
+  81.38329999999999
+ ],
+ "brand": {
+  "a": 0.3,
+  "b": 80.7833,
+  "x": 52,
+  "y": 118,
+  "w": 88
+ }
+}
