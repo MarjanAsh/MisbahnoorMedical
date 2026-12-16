@@ -131,7 +131,10 @@ def flash(t, peak="&H00&", out=260):
 
 # ---------- HOOK 1: the doubt (desaturated in build) ----------
 H1a, H1b = SEC["H1"]; H2a, H2b = SEC["H2"]
-HA, HB = 0.05, H1b - 0.04
+tl["H1A"] = round(H1a, 4)
+if H1a > 0.5:                                    # the husband opens the reel: a soft flash and a whoosh into the grey doubt line
+    flash(H1a, "&H50&", 240); tl["whoosh"].append(H1a - 0.30); tl["leaks"].append(H1a)
+HA, HB = H1a + 0.05, H1b - 0.04
 label(HA, HB, 346, "SHURU MEIN SOCHA THA...", 36, 7, fad="200,120")
 bx, by, bw, bh = 150, 392, 780, 214
 ev.append(f"Dialogue: 6,{ts(HA+0.12)},{ts(HB)},G,,0,0,0,,{{\\an7\\pos(0,0)\\c{NAVY2}\\alpha&H48&\\fad(150,120)\\clip({bx-4},{by-4},{bx-4},{by+bh+4})\\t(0,260,\\clip({bx-4},{by-4},{bx+bw+4},{by+bh+4}))\\p1}}{rect(bx,by,bw,bh)}{{\\p0}}")
@@ -208,13 +211,12 @@ tl["cards"].append(dict(file="c_ext.mov", img="B.png", a=round(CA, 3), b=round(S
 A3a, A3b = SEC["A3"]
 tl["checklist"] = dict(a=round(A3a + 0.05, 3), b=round(A3b - 0.08, 3), y=300, title="SEHAT MEIN BEHTARI", rows=[
     dict(icon="crescent_moon", text="Sleep cycle acha", show=at("sleep", "A3") - 0.10, tick=at("acha", "A3")),
-    dict(icon="balance_scale", text="Hormones balance", show=at("hormones", "A3") - 0.10, tick=at("balance", "A3")),
-    dict(icon="spiral_calendar", text="Cycle regular", show=at("mera", "A3", 1) - 0.05, tick=at("regular", "A3"))])
+    dict(icon="balance_scale", text="Hormones balance", show=at("hormones", "A3") - 0.10, tick=at("balance", "A3"))])
 tl["whoosh"].append(A3a - 0.25)
 for r in tl["checklist"]["rows"]: tl["tick"].append(r["show"]); tl["ding"].append(r["tick"])
 
 # ---------- PCOS stat (Q4 / A4) ----------
-Q4a = SEC["Q4"][0]; A4b = SEC["A4"][1]; PL = at("pcos", "Q4")
+Q4a = SEC["Q4"][0]; A4b = SEC["A4b"][1]; PL = at("pcos", "Q4")
 PA, PB = Q4a + 0.08, A4b - 0.08
 icon_tile(PA, PB, 540, 362, "test_tube")
 label(PA + 0.10, PB, 488, "DIAGNOSIS", 40, 6)
@@ -224,11 +226,12 @@ sub = "Is wajah se cycle irregular tha"; sfs = 40; sw = int(text_w(sub, "Inter-B
 ev.append(f"Dialogue: 6,{ts(SUBT)},{ts(PB)},G,,0,0,0,,{{\\an7\\pos(0,0)\\c&HF4F7F6&\\alpha&H08&\\fad(180,200)\\org(540,722)\\fscx80\\fscy80\\t(0,160,\\fscx100\\fscy100)\\p1}}{rr(sx,694,sw,68,34)}{{\\p0}}")
 ev.append(f"Dialogue: 7,{ts(SUBT)},{ts(PB)},T,,0,0,0,,{{\\an5\\pos(540,729)\\fnInter\\b1\\fs{sfs}\\c&H3A1B0E&\\shad0\\fad(180,200)}}{sub}")
 tl["tick"] += [PA + 0.10]; tl["ding"].append(PL); tl["pop"].append(SUBT)
+chip(at("woh", "A4b") - 0.08, SEC["A4b"][1] - 0.06, "spiral_calendar", "Ab cycle regular ho gaya")   # her cycle, said once, in the PCOS part
 
 # ---------- the husband (Q7 / H7): the doctor asks him, his answer as a points card ----------
 Q7a, Q7b = SEC["Q7"]; H7a, H7b = SEC["H7"]
-flash(Q7a, "&H70&", 220); tl["leaks"].append(Q7a); tl["whoosh"].append(Q7a - 0.30)
-TA, TB = Q7a + 0.10, Q7b - 0.12
+if Q7a > 0.5: flash(Q7a, "&H70&", 220); tl["leaks"].append(Q7a); tl["whoosh"].append(Q7a - 0.30)
+TA, TB = Q7a + 0.10, at("apni", "H7") - 0.30          # stays over his opening words, until the points card comes in
 title = "HUSBAND KA PAIGHAM"; tfs = 48
 tw_ = int(text_w(title, "Inter-Black", tfs)); pw = 96 + 22 + tw_ + 48; px = 540 - pw // 2; py = 338
 ev.append(f"Dialogue: 6,{ts(TA)},{ts(TB)},G,,0,0,0,,{{\\an7\\pos(0,0)\\c{NAVY2}\\alpha&H18&\\bord3\\3c{BLUE}\\fad(200,220)\\org(540,{py+48})\\fscx70\\fscy70\\t(0,180,\\fscx103\\fscy103)\\t(180,280,\\fscx100\\fscy100)\\p1}}{rr(px,py,pw,96,48)}{{\\p0}}")
@@ -236,10 +239,10 @@ ev.append(f"Dialogue: 7,{ts(TA+0.10)},{ts(TB)},T,,0,0,0,,{{\\an4\\pos({px+96+22}
 icon("speech_balloon", TA + 0.05, TB, px + 54, py + 48, 92)
 label(TA + 0.35, TB, py + 146, "Doosre shohar hazraat ke liye", 38, 1, face="Inter-SemiBold", fad="220,220")
 tl["pop"] += [TA + 0.05, TA + 0.35]
-tl["points"] = dict(a=round(H7a + 0.05, 3), b=round(H7b - 0.06, 3), y=300, title="HUSBAND NE KAHA", rows=[
+tl["points"] = dict(a=round(at("apni", "H7") - 0.35, 3), b=round(H7b - 0.06, 3), y=300, title="HUSBAND NE KAHA", rows=[
     dict(icon="red_heart", text="Biwi ko khoobsurat dekhna hai?", show=at("apni", "H7") - 0.10, tick=at("khoobsurat", "H7", 0)),
     dict(icon="house", text="Ghar walon ko bhi?", show=at("ya", "H7") - 0.05, tick=at("khoobsurat", "H7", 1))])
-tl["whoosh"].append(H7a - 0.25)
+tl["whoosh"].append(tl["points"]["a"] - 0.25)
 for r in tl["points"]["rows"]: tl["tick"].append(r["show"]); tl["ding"].append(r["tick"])
 
 # ---------- end card (outro) ----------

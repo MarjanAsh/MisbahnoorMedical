@@ -1,5 +1,6 @@
 """Light medical / corporate music bed for the weight-loss review reel, synthesised (no samples, royalty-free).
- - hook (0 .. HOOK): low drone, ECG monitor beeps and a soft heartbeat, a noise riser into the main section
+ - intro (0 .. H1A, when the husband opens the reel): warm pad and sparse felt piano, a clean stop before the hook
+ - hook (H1A .. HOOK): low drone, ECG monitor beeps and a soft heartbeat, a noise riser into the main section
  - main (HOOK .. END): felt-piano arpeggios on C - G/B - Am7 - Fmaj7 (one chord a bar), warm pad, soft bass from bar 3,
    light shaker from bar 5, a muffled kick from bar 11; tempo fitted so whole bars land on END
  - outro (END .. TOTAL): F add9 -> C add9, held and faded
@@ -9,6 +10,7 @@ import numpy as np
 W = sys.argv[1]
 tl = json.load(open(f"{W}/timeline.json"))
 HOOK, END, TOTAL = tl["HOOK"], tl["END"], tl["TOTAL"]
+H1A = tl.get("H1A", 0.0)           # the husband's section (0 .. H1A) opens the reel when > 0
 SR = 48000; N = int(TOTAL * SR) + SR
 L = np.zeros(N); R = np.zeros(N)
 rng = np.random.default_rng(7)
@@ -66,16 +68,33 @@ def hp_noise(n, fc=6000):
     x = rng.standard_normal(n); X = np.fft.rfft(x); f = np.fft.rfftfreq(n, 1 / SR)
     X *= 1 / (1 + (fc / np.maximum(f, 1)) ** 4); return np.fft.irfft(X, n)
 
-# ---------------- hook bed ----------------
-th = np.arange(int((HOOK + 0.6) * SR)) / SR
+# ---------------- intro bed under the husband (0 .. H1A): warm pad and a sparse felt piano, stopping just before the grey hook ----------------
+if H1A > 1.0:
+    INB = max(1, round(H1A / 2.5)); IBAR = H1A / INB
+    IPROG = [(["F2", "A2", "C3", "E3", "G3"], ["A3", "C4", "E4", "G4"]), (["C3", "E3", "G3", "D4"], ["G3", "C4", "E4", "D4"]),
+             (["A2", "C3", "E3", "G3"], ["E3", "A3", "C4", "E4"]), (["G2", "B2", "D3", "A3"], ["D4", "G3", "B3", "D4"])]
+    for b in range(INB):
+        t0 = b * IBAR; padn, arp = IPROG[b % 4]; last = b == INB - 1
+        pd = pad([midi(x) for x in padn], IBAR + (0.35 if last else 1.4), att=0.9 if b else 0.4, relt=0.35 if last else 1.4, bright=0.45)
+        add(pd, t0, 0, 0.12)
+        for i, nn in enumerate(arp):
+            tt = t0 + i * IBAR / 4
+            if tt > H1A - 0.45: break
+            add(piano(midi(nn), 0.52 + 0.08 * (i == 0) + rng.uniform(-0.03, 0.03), 2.2), tt + rng.uniform(-0.005, 0.005), pan=(midi(nn) - 62) / 30, gain=0.26)
+    k = int(H1A * SR); fz = int(0.35 * SR)                                # clean stop before the flash into the grey hook
+    for ch in (L, R): ch[k - fz:k] *= np.linspace(1, 0, fz); ch[k:] = 0          # nothing of the intro rings into the hook
+
+# ---------------- hook bed (H1A .. HOOK) ----------------
+HL = HOOK - H1A
+th = np.arange(int((HL + 0.6) * SR)) / SR
 drone = (np.sin(2 * np.pi * hz(36) * th) + 0.5 * np.sin(2 * np.pi * hz(43) * th) + 0.25 * np.sin(2 * np.pi * hz(48) * th * 1.001))
-drone *= np.minimum(th / 1.2, 1) * np.minimum((HOOK + 0.5 - th) / 0.4, 1).clip(0, 1) * 0.10
-add(drone, 0, 0, 1.0)
+drone *= np.minimum(th / (0.5 if H1A > 1.0 else 1.2), 1) * np.minimum((HL + 0.5 - th) / 0.4, 1).clip(0, 1) * 0.10
+add(drone, H1A, 0, 1.0)
 beep_n = int(0.11 * SR); bt = np.arange(beep_n) / SR
 beep = np.sin(2 * np.pi * 1046.5 * bt) * np.minimum(bt / 0.004, 1) * np.minimum((0.11 - bt) / 0.02, 1) * 0.10
 hb_n = int(0.16 * SR); ht = np.arange(hb_n) / SR
 thump = lambda f0, g: np.sin(2 * np.pi * (f0 + 25 * np.exp(-ht / 0.02)) * ht) * np.exp(-ht / 0.045) * np.minimum(ht / 0.003, 1) * g
-t = 0.35
+t = H1A + 0.35
 while t < HOOK - 0.5:
     add(beep, t, 0.25, 1.0)
     add(thump(58, 0.55), t + 0.02); add(thump(50, 0.4), t + 0.22)

@@ -23,18 +23,20 @@ H2 = SEC["H2"][0]
 WIDE = (1.18, 0.06, 0.00); WIDE2 = (1.24, 0.06, 0.03); PAT = (1.40, 0.03, 0.10)
 DOC = (1.62, 0.53, 0.185); DOC2 = (1.38, 0.54, 0.09)
 HUS = (1.45, 0.95, 0.10)     # the husband (back to camera, right) with the doctor listening: his answer at the end
-PLAN = [  # (output time, shot, ease seconds)
-    (0.00, (1.10, 0.10, 0.00), 0), (0.05, (1.28, 0.08, 0.02), 3.10),            # hook 1: slow push on the doubt
-    (H2, (1.46, 0.03, 0.10), 0.08), (H2 + 0.12, (1.56, 0.03, 0.12), 2.6),       # hook 2: punch-in on the flash, slow push
-    (SEC["Q1"][0], DOC, 0.08), (8.93, DOC2, 0.13),
+H1 = SEC["H1"][0]; Q1, A3, A5 = SEC["Q1"][0], SEC["A3"][0], SEC["A5"][0]
+PLAN = [  # (output time, shot, ease seconds); times as offsets inside their sections, so a re-cut keeps the framing
+    (0.00, DOC2, 0), (0.15, (1.50, 0.535, 0.13), 4.8),                              # the reel opens on the doctor asking the husband (slow push)
+    (SEC["H7"][0], HUS, 0.13), (SEC["H7"][0] + 0.15, (1.53, 0.95, 0.10), 6.6),       # the husband answers (slow push)
+    (H1, (1.10, 0.10, 0.00), 0), (H1 + 0.05, (1.28, 0.08, 0.02), 3.10),             # hook 1 (grey): slow push on the doubt
+    (H2, (1.46, 0.03, 0.10), 0.08), (H2 + 0.12, (1.56, 0.03, 0.12), 2.6),           # hook 2: punch-in on the flash, slow push
+    (Q1, DOC, 0.08), (Q1 + 2.797, DOC2, 0.13),
     (SEC["A1"][0], WIDE, 0.13), (SEC["A1b"][0], PAT, 0.13),
     (SEC["Q2"][0], DOC, 0.13), (SEC["A2"][0], WIDE, 0.13), (SEC["A2b"][0], PAT, 0.13),
-    (SEC["A3"][0], (1.42, 0.03, 0.0), 0.13), (27.27, (1.50, 0.03, 0.0), 0.13),        # face kept under the checklist
+    (A3, (1.42, 0.03, 0.0), 0.13),                                                  # face kept under the checklist
     (SEC["Q4"][0], DOC, 0.13), (SEC["A4"][0], PAT, 0.13), (SEC["Q5"][0], DOC, 0.13),
-    (SEC["A5"][0], PAT, 0.13), (39.40, WIDE, 0.13), (41.50, PAT, 0.13), (43.47, WIDE2, 0.13), (46.20, PAT, 0.13),
-    (SEC["Q6"][0], DOC, 0.13), (SEC["A6"][0], WIDE, 0.13),
-    (SEC["Q7"][0], DOC2, 0.13), (SEC["Q7"][0] + 0.15, (1.50, 0.535, 0.13), 4.8),                  # the doctor asks the husband (slow push)
-    (SEC["H7"][0], HUS, 0.13), (SEC["H7"][0] + 0.15, (1.53, 0.95, 0.10), 3.9)]                   # the husband answers (slow push)
+    (A5, PAT, 0.13), (A5 + 2.533, WIDE, 0.13), (A5 + 4.633, PAT, 0.13), (A5 + 6.603, WIDE2, 0.13), (A5 + 9.333, PAT, 0.13),
+    (SEC["Q6"][0], DOC, 0.13), (SEC["A6"][0], WIDE, 0.13)]
+assert all(x[0] < y[0] for x, y in zip(PLAN, PLAN[1:])), "shot plan out of order"
 T = "(in/30)"
 def expr(idx):
     e = f"{PLAN[0][1][idx]}"
@@ -45,14 +47,14 @@ def expr(idx):
 Z, FX, FY = expr(0), expr(1), expr(2)
 zoom_t = [t for t, _, r in PLAN[1:] if 0 < r < 0.5 and abs(t - H2) > 0.2]
 cuts = [p["out_in"] for p in edl[1:]]
-micro = [c for c in cuts if min(abs(c - z) for z in zoom_t) > 0.10 and abs(c - H2) > 0.05 and abs(c - HOOK) > 0.05]
+micro = [c for c in cuts if min(abs(c - z) for z in zoom_t) > 0.10 and abs(c - H2) > 0.05 and abs(c - HOOK) > 0.05 and abs(c - H1) > 0.05]
 mb = "+".join(f"between(t,{c-0.04:.3f},{c+0.04:.3f})" for c in micro)    # blend only trims with no shot change: no ghosting on punch-ins
 print(f"{len(PLAN)} shot changes, {len(cuts)} cuts, {len(micro)} blended trims")
 
 inputs = ["-i", f"{W}/aroll.mp4"]
 fc = [f"[0:v]fps=30,setsar=1,{GRADE},zoompan=z='{Z}':x='(iw-iw/zoom)*({FX})':y='(ih-ih/zoom)*({FY})':d=1:s=1080x1920:fps=30,{SHARP},"
       f"tmix=frames=3:weights='1 2 1':enable='{mb}',"
-      f"eq=saturation=0.30:contrast=1.06:brightness=-0.025:enable='lt(t,{H2:.3f})',vignette=angle=PI/4.2:enable='lt(t,{H2:.3f})'[b0]"]
+      f"eq=saturation=0.30:contrast=1.06:brightness=-0.025:enable='between(t,{H1:.3f},{H2-0.001:.3f})',vignette=angle=PI/4.2:enable='between(t,{H1:.3f},{H2-0.001:.3f})'[b0]"]
 cur = "b0"; k = 1
 for b in tl["broll"]:
     a, e = b["a"], b["b"]; d = e - a
