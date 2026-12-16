@@ -1,0 +1,281 @@
+{
+ "HOOK": 6.1334,
+ "END": 53.0667,
+ "TOTAL": 58.5667,
+ "broll": [
+  {
+   "file": "b_scale.mp4",
+   "a": 16.633,
+   "b": 18.6,
+   "out": "br00.mp4"
+  },
+  {
+   "file": "b_food.mp4",
+   "a": 21.6,
+   "b": 23.567,
+   "out": "br01.mp4"
+  },
+  {
+   "file": "b_tape.mp4",
+   "a": 41.36,
+   "b": 43.35,
+   "out": "br02.mp4"
+  }
+ ],
+ "cards": [
+  {
+   "file": "c_ext.mov",
+   "img": "A.png",
+   "a": 51.3,
+   "b": 53.067,
+   "cw": 640,
+   "cy": 800,
+   "pan": [
+    0,
+    0
+   ]
+  }
+ ],
+ "chips": [
+  {
+   "a": 10.25,
+   "b": 13.287,
+   "icon": "thought_balloon",
+   "text": "Shuru mein doubt tha",
+   "check": false,
+   "y": 1560
+  },
+  {
+   "a": 14.367,
+   "b": 16.553,
+   "icon": "syringe",
+   "text": "Injection ka positive response",
+   "check": true,
+   "y": 1560
+  },
+  {
+   "a": 18.62,
+   "b": 21.54,
+   "icon": "chart_decreasing",
+   "text": "Pehle mahine: 5–6 kg weight loss",
+   "check": true,
+   "y": 1560
+  },
+  {
+   "a": 21.657,
+   "b": 23.507,
+   "icon": "green_salad",
+   "text": "Diet + Injection",
+   "check": true,
+   "y": 1560
+  },
+  {
+   "a": 37.64,
+   "b": 41.33,
+   "icon": "house",
+   "text": "Family ne change dekha",
+   "check": true,
+   "y": 1560
+  },
+  {
+   "a": 45.97,
+   "b": 47.873,
+   "icon": "sparkles",
+   "text": "Body shape mein aa rahi hai",
+   "check": true,
+   "y": 1560
+  },
+  {
+   "a": 49.64,
+   "b": 51.28,
+   "icon": "sports_medal",
+   "text": "Sab ko recommend karungi",
+   "check": true,
+   "y": 1560
+  },
+  {
+   "a": 51.35,
+   "b": 53.017,
+   "icon": "round_pushpin",
+   "text": "Ali Town Station, Raiwind Road",
+   "check": false,
+   "y": 1560
+  }
+ ],
+ "icons": [
+  {
+   "name": "thought_balloon",
+   "a": 0.5,
+   "b": 3.227,
+   "x": 904,
+   "y": 374,
+   "size": 150,
+   "anim": "pop",
+   "box": 225
+  },
+  {
+   "name": "chart_decreasing",
+   "a": 3.367,
+   "b": 6.073,
+   "x": 540,
+   "y": 362,
+   "size": 104,
+   "anim": "pop",
+   "box": 156
+  },
+  {
+   "name": "stethoscope",
+   "a": 6.303,
+   "b": 9.95,
+   "x": 334,
+   "y": 386,
+   "size": 92,
+   "anim": "pop",
+   "box": 138
+  },
+  {
+   "name": "test_tube",
+   "a": 29.773,
+   "b": 34.387,
+   "x": 540,
+   "y": 362,
+   "size": 104,
+   "anim": "pop",
+   "box": 156
+  },
+  {
+   "name": "chart_decreasing",
+   "a": 53.417,
+   "b": 58.567,
+   "x": 192,
+   "y": 800,
+   "size": 58,
+   "anim": "pop",
+   "box": 87
+  },
+  {
+   "name": "test_tube",
+   "a": 53.517,
+   "b": 58.567,
+   "x": 480,
+   "y": 800,
+   "size": 58,
+   "anim": "pop",
+   "box": 87
+  },
+  {
+   "name": "droplet",
+   "a": 53.617,
+   "b": 58.567,
+   "x": 676,
+   "y": 800,
+   "size": 58,
+   "anim": "pop",
+   "box": 87
+  },
+  {
+   "name": "round_pushpin",
+   "a": 53.917,
+   "b": 58.567,
+   "x": 183,
+   "y": 1126,
+   "size": 52,
+   "anim": "pop",
+   "box": 78
+  },
+  {
+   "name": "telephone_receiver",
+   "a": 54.167,
+   "b": 58.567,
+   "x": 229,
+   "y": 1302,
+   "size": 60,
+   "anim": "pop",
+   "box": 90
+  }
+ ],
+ "leaks": [
+  6.133,
+  16.633,
+  21.6,
+  41.36,
+  53.067
+ ],
+ "whoosh": [
+  2.967,
+  6.153,
+  16.333,
+  21.3,
+  23.317,
+  41.06,
+  51.0,
+  52.767
+ ],
+ "pop": [
+  0.5,
+  2.19,
+  6.603,
+  10.25,
+  14.367,
+  18.62,
+  21.657,
+  33.31,
+  37.64,
+  45.97,
+  49.64,
+  51.35,
+  54.167
+ ],
+ "tick": [
+  0.17,
+  3.427,
+  23.813,
+  25.213,
+  26.903,
+  29.813
+ ],
+ "ding": [
+  3.947,
+  24.453,
+  25.733,
+  28.773,
+  30.29,
+  53.617
+ ],
+ "impact": [
+  3.267
+ ],
+ "brand": {
+  "a": 0.3,
+  "b": 53.0167,
+  "x": 52,
+  "y": 118,
+  "w": 88
+ },
+ "checklist": {
+  "a": 23.617,
+  "b": 29.553,
+  "y": 300,
+  "title": "SEHAT MEIN BEHTARI",
+  "rows": [
+   {
+    "icon": "crescent_moon",
+    "text": "Sleep cycle acha",
+    "show": 23.813,
+    "tick": 24.453
+   },
+   {
+    "icon": "balance_scale",
+    "text": "Hormones balance",
+    "show": 25.212999999999997,
+    "tick": 25.733
+   },
+   {
+    "icon": "spiral_calendar",
+    "text": "Cycle regular",
+    "show": 26.903,
+    "tick": 28.773
+   }
+  ]
+ }
+}
