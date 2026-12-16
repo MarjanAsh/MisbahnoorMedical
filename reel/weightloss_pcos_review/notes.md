@@ -27,7 +27,7 @@ Same look as the patient-review reel v3:
 | 6.1–53.1 | conversation | Doctor's question, her doubt, the injection's response, the first month, diet + injection, sleep/hormones/cycle checklist, PCOS, family's reaction, her recommendation. |
 | 53.1–58.3 | doctor to the husband | "Aap ko baqi jo families hain jin ka weight zyada hai, un ke miyan ko kya recommend karenge?" Title pill "HUSBAND KA PAIGHAM" with a 3D speech balloon, sub-label "Doosre shohar hazraat ke liye". |
 | 58.3–62.5 | the husband | "Apni biwi ko khoobsurat dekhna chahte hain, ya apne ghar walon ko khoobsurat dekhna chahte hain." Points card "HUSBAND NE KAHA": "Biwi ko khoobsurat dekhna hai?" (3D heart) and "Ghar walon ko bhi?" (3D house), each ticked on his word "khoobsurat". Two-shot of him (back to camera) and the doctor listening. |
-| 62.5–68.0 | outro | MNMC logo, services row with 3D icons, address, both phone numbers, "Aaj hi consult karein". |
+| 62.5–68.0 | outro | MNMC logo, services row with 3D icons, address, both phone numbers. It opens with a blue pill "TO ZAROOR VISIT KAREIN!" (3D hospital icon) that completes the husband's thought as the clinic's own line, then "Aaj hi consult karein". |
 
 ## Edit
 
@@ -41,7 +41,7 @@ Same look as the patient-review reel v3:
 
 **Left out:**
 - A diet-plan exchange (29–31.7 s), because the speech overlaps.
-- From the husband's part (87–107 s): an earlier short exchange (88–92 s), his opening words (98–100 s) and the words after his last "hain" (104.6 s on). His voice is low and these words could not be confirmed, so only the sentence that several transcription passes agree on is used.
+- From the husband's part (87–107 s): an earlier short exchange (88–92 s), his opening words (98–100 s) and the words after his last "hain" (104.6 s on). His last words were also re-transcribed with the level raised 8 dB; every pass gave different words, so the "to ... visit" ending is not put in his captions. His voice is low and these words could not be confirmed, so only the sentence that several transcription passes agree on is used.
 - A clipped "MashaAllah" fragment.
 
 ## Graphics
@@ -54,7 +54,7 @@ Same look as the patient-review reel v3:
 - **Icons:** Microsoft Fluent Emoji 3D renders (MIT licence, `scripts/FLUENT_LICENSE.txt`). They replace every emoji glyph: chips, stat tiles, checklist, end card and the ticker's phone icon.
 - **B-roll:**
   - stock clips from the MNMC weight-loss reel (scale, diet plate, measuring tape), shown as rounded cards over a blurred copy of themselves;
-  - the real MNMC exterior photo on "visit karein".
+  - the real MNMC exterior photo on "visit karein": the storefront photo supplied by the clinic (415×739), upscaled 4× with Real-ESRGAN x4plus (BSD-3 weights, Qualcomm AI Hub ONNX release, run tiled on CPU by `scripts/upscale.py`), blended 80/20 with a plain Lanczos upscale so it does not look painted, cropped from the rooftop sign to the front step and lightly sharpened (`clinic_photo_upscaled.jpg`, 1660×2048).
 
 ## Sound
 

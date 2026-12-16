@@ -202,7 +202,7 @@ broll("b_scale.mp4", SEC["Q2"][0], SEC["Q2"][1])                    # "Aur kitna
 broll("b_food.mp4", SEC["A2b"][0], SEC["A2b"][1])                   # "Diet se bhi, injection se bhi."
 broll("b_tape.mp4", at("aap", "A5") - 0.02, at("pehle", "A5") - 0.05)   # "aap ki body shape mein aana start ho gayi hai"
 CA = at("visit", "A6") - 0.10
-tl["cards"].append(dict(file="c_ext.mov", img="A.png", a=round(CA, 3), b=round(SEC["A6"][1], 3), cw=640, cy=800, pan=[0, 0])); tl["whoosh"].append(CA - 0.30)
+tl["cards"].append(dict(file="c_ext.mov", img="B.png", a=round(CA, 3), b=round(SEC["A6"][1], 3), cw=640, cy=800, pan=[0, 0])); tl["whoosh"].append(CA - 0.30)
 
 # ---------- checklist (A3): three improvements ticked as she says them ----------
 A3a, A3b = SEC["A3"]
@@ -268,7 +268,16 @@ pw = int(PIS + 18 + text_w(PHONE, "Inter-Bold", PFS)) + 2 * 46; px = 540 - pw //
 ev.append(f"Dialogue: 6,{ts(pa)},{ts(TOTAL)},G,,0,0,0,,{{\\an7\\pos(0,0)\\c&H2A1608&\\alpha&H18&\\bord3\\3c{BLUE}\\fad(260,0)\\p1}}{rr(px,1252,pw,100,50)}{{\\p0}}")
 icon("telephone_receiver", pa + 0.05, TOTAL, px + 46 + PIS / 2, 1302, PIS)
 et(pa + 0.05, 1302, PHONE, f"\\fnInter\\b1\\fs{PFS}\\shad0", x=int(px + 46 + PIS + 18), an=4)
-et(E0 + 1.35, 1440, "Aaj hi consult karein", "\\fnInter\\b0\\fs50\\shad2")
+# CTA that completes the husband's thought ("...ghar walon ko khoobsurat dekhna chahte hain" -> to zaroor visit karein), as the clinic's line
+CT = E0 + 0.15; CTX = "TO ZAROOR VISIT KAREIN!"; CFS = 50; CIS = 64
+cw_ = int(CIS + 16 + text_w(CTX, "Inter-Black", CFS)) + 2 * 40; cx_ = 540 - cw_ // 2; cy_ = 1440
+pop_ = f"\\org(540,{cy_})\\fscx60\\fscy60\\t(0,170,\\fscx106\\fscy106)\\t(170,270,\\fscx100\\fscy100)"
+ev.append(f"Dialogue: 6,{ts(CT)},{ts(TOTAL)},G,,0,0,0,,{{\\an7\\pos(0,0)\\c{BLUE}\\alpha&H60&\\blur16\\fad(200,0){pop_}\\p1}}{rr(cx_-6,cy_-56,cw_+12,112,56)}{{\\p0}}")
+ev.append(f"Dialogue: 7,{ts(CT)},{ts(TOTAL)},G,,0,0,0,,{{\\an7\\pos(0,0)\\c{BLUE}\\bord3\\3c&HFFFFFF&\\fad(200,0){pop_}\\p1}}{rr(cx_,cy_-50,cw_,100,50)}{{\\p0}}")
+ev.append(f"Dialogue: 8,{ts(CT+0.04)},{ts(TOTAL)},T,,0,0,0,,{{\\an4\\pos({cx_+40+CIS+16},{cy_+2})\\fs{CFS}\\c{NAVY}\\shad0\\fad(200,0){pop_}}}{CTX}")
+icon("hospital", CT + 0.08, TOTAL, cx_ + 40 + CIS / 2, cy_, CIS)
+tl["pop"].append(CT)
+et(E0 + 1.35, 1572, "Aaj hi consult karein", "\\fnInter\\b0\\fs46\\shad2")
 tl["pop"] += [pa + 0.05]
 
 open(f"{W}/captions.ass", "w").write(hdr + "\n".join(ev) + "\n")
