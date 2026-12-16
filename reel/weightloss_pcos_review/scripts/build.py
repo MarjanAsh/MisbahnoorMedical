@@ -22,6 +22,7 @@ H2 = SEC["H2"][0]
 # shots: (zoom, horizontal focus, vertical focus); 0 = left/top edge of the frame, 1 = right/bottom
 WIDE = (1.18, 0.06, 0.00); WIDE2 = (1.24, 0.06, 0.03); PAT = (1.40, 0.03, 0.10)
 DOC = (1.62, 0.53, 0.185); DOC2 = (1.38, 0.54, 0.09)
+HUS = (1.45, 0.95, 0.10)     # the husband (back to camera, right) with the doctor listening: his answer at the end
 PLAN = [  # (output time, shot, ease seconds)
     (0.00, (1.10, 0.10, 0.00), 0), (0.05, (1.28, 0.08, 0.02), 3.10),            # hook 1: slow push on the doubt
     (H2, (1.46, 0.03, 0.10), 0.08), (H2 + 0.12, (1.56, 0.03, 0.12), 2.6),       # hook 2: punch-in on the flash, slow push
@@ -31,7 +32,9 @@ PLAN = [  # (output time, shot, ease seconds)
     (SEC["A3"][0], (1.42, 0.03, 0.0), 0.13), (27.27, (1.50, 0.03, 0.0), 0.13),        # face kept under the checklist
     (SEC["Q4"][0], DOC, 0.13), (SEC["A4"][0], PAT, 0.13), (SEC["Q5"][0], DOC, 0.13),
     (SEC["A5"][0], PAT, 0.13), (39.40, WIDE, 0.13), (41.50, PAT, 0.13), (43.47, WIDE2, 0.13), (46.20, PAT, 0.13),
-    (SEC["Q6"][0], DOC, 0.13), (SEC["A6"][0], WIDE, 0.13)]
+    (SEC["Q6"][0], DOC, 0.13), (SEC["A6"][0], WIDE, 0.13),
+    (SEC["Q7"][0], DOC2, 0.13), (SEC["Q7"][0] + 0.15, (1.50, 0.535, 0.13), 4.8),                  # the doctor asks the husband (slow push)
+    (SEC["H7"][0], HUS, 0.13), (SEC["H7"][0] + 0.15, (1.53, 0.95, 0.10), 3.9)]                   # the husband answers (slow push)
 T = "(in/30)"
 def expr(idx):
     e = f"{PLAN[0][1][idx]}"
@@ -79,6 +82,10 @@ cl = tl["checklist"]
 inputs += ["-i", f"{A}/checklist.mov"]
 fc.append(f"[{k}:v]setpts=PTS-STARTPTS+{cl['a']}/TB[c{k}];[{cur}][c{k}]overlay=x=0:y={cl['y']-20}:eof_action=pass:format=auto[g{k}]")
 cur = f"g{k}"; k += 1
+if "points" in tl:                           # the husband's points card (H7), same style as the checklist
+    po = tl["points"]; inputs += ["-i", f"{A}/points.mov"]
+    fc.append(f"[{k}:v]setpts=PTS-STARTPTS+{po['a']}/TB[c{k}];[{cur}][c{k}]overlay=x=0:y={po['y']-20}:eof_action=pass:format=auto[g{k}]")
+    cur = f"g{k}"; k += 1
 fc.append(f"[{cur}]ass={W}/captions.ass[s0]"); cur = "s0"
 ur = tl["urdu"]                              # Urdu (Nastaliq) translation bar under the captions (urdu.py)
 inputs += ["-i", f"{A}/urdu.mov"]

@@ -238,5 +238,29 @@
   "src_in": 58.1,
   "src_out": 62.1,
   "out_in": 49.0667
+ },
+ {
+  "sec": "main",
+  "lab": "Q7",
+  "spk": "D",
+  "src_in": 92.4,
+  "src_out": 94.1,
+  "out_in": 53.0667
+ },
+ {
+  "sec": "main",
+  "lab": "Q7",
+  "spk": "D",
+  "src_in": 94.3333,
+  "src_out": 97.9,
+  "out_in": 54.7667
+ },
+ {
+  "sec": "main",
+  "lab": "H7",
+  "spk": "H",
+  "src_in": 100.3667,
+  "src_out": 104.5667,
+  "out_in": 58.3333
  }
 ]

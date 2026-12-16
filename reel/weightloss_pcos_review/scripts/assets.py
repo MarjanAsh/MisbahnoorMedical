@@ -2,7 +2,7 @@
 Emoji 3D, MIT licence) - no emoji font anywhere.
  - chips: white pill, 3D icon, navy text, blue check badge; pop in / fade out          -> chipNN.mov (1080x220 RGBA)
  - icons: a 3D icon with a soft shadow that pops in, floats and fades                  -> icoNN.mov (RGBA)
- - checklist card for the three improvements, rows ticked on the spoken words           -> checklist.mov (RGBA)
+ - checklist cards (three improvements; the husband's points), rows ticked on the spoken words -> checklist.mov, points.mov
  - B-roll: stock clip as a rounded card over its own blurred, darkened copy             -> brNN.mp4 (full frame)
  - clinic photo card (real MNMC exterior), warm light-leak track, end-card plates
 Usage: python3 -I assets.py WORKDIR SHARED_ASSETS_DIR ICON_DIR BROLL_DIR"""
@@ -102,61 +102,66 @@ for k, it in enumerate(tl["icons"]):
 json.dump(tl, open(f"{W}/timeline.json", "w"), indent=1, ensure_ascii=False)
 print("icons", len(tl["icons"]))
 
-# ---------- checklist card ----------
-cl = tl["checklist"]; CW, CHT = FW, 360; S = 2
-PX0, PX1, PY0, PY1 = 150, 930, 20, 334
-HDR = font("Inter-Black", 32 * S); ROW = font("Inter-Bold", 44 * S)
-def panel():
-    im = Image.new("RGBA", (CW * S, CHT * S), (0, 0, 0, 0))
-    sh = Image.new("L", im.size, 0); ImageDraw.Draw(sh).rounded_rectangle([PX0 * S, (PY0 + 12) * S, PX1 * S, (PY1 + 12) * S], 34 * S, fill=110)
-    im.putalpha(sh.filter(ImageFilter.GaussianBlur(18 * S)))
-    body = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(body)
-    d.rounded_rectangle([PX0 * S, PY0 * S, PX1 * S, PY1 * S], 34 * S, fill=NAVYB + (222,), outline=BLUE + (255,), width=3 * S)
-    im.alpha_composite(body)
-    d = ImageDraw.Draw(im)
-    tx = cl["title"]; sp = 6 * S; x = 540 * S - (HDR.getlength(tx) + sp * (len(tx) - 1)) / 2
-    for ch in tx: d.text((x, 54 * S), ch, font=HDR, fill=BLUE, anchor="lm"); x += HDR.getlength(ch) + sp
-    d.line([(PX0 + 40) * S, 84 * S, (PX1 - 40) * S, 84 * S], fill=(255, 255, 255, 50), width=2 * S)
-    return im.resize((CW, CHT), Image.LANCZOS)
-PAN = panel()
-ROWY = [128, 208, 288]
-def row_img(r, ticked_s):
-    """one row at 2x: icon, text, check badge (empty ring, or filled scaled by ticked_s)"""
-    im = Image.new("RGBA", ((PX1 - PX0) * S, 80 * S), (0, 0, 0, 0)); d = ImageDraw.Draw(im); cy = 40 * S
-    sic = shadowed(ic(r["icon"]), 64 * S); im.alpha_composite(sic, (int(60 * S - sic.size[0] / 2), int(cy - sic.size[1] / 2)))
-    d.text((110 * S, cy), r["text"], font=ROW, fill=(255, 255, 255), anchor="lm")
-    cx = (PX1 - PX0 - 62) * S; R = 24 * S
-    d.ellipse([cx - R, cy - R, cx + R, cy + R], outline=(255, 255, 255, 90), width=3 * S)
-    if ticked_s > 0.01:
-        R2 = R * ticked_s; d.ellipse([cx - R2, cy - R2, cx + R2, cy + R2], fill=BLUE + (255,))
-        k = R2 / 22
-        d.line([(cx - 10 * k, cy + 1 * k), (cx - 3 * k, cy + 8 * k), (cx + 11 * k, cy - 7 * k)], fill=(255, 255, 255), width=max(1, int(5 * k)), joint="curve")
-    return im.resize((im.size[0] // S, im.size[1] // S), Image.LANCZOS)
-n = int(round((cl["b"] - cl["a"]) * FPS)); tin, tout = 9, 7
-p = writer(f"{A}/checklist.mov", CW, CHT)
-cache = {}
-for i in range(n):
-    t = cl["a"] + i / FPS
-    if i < tin: a = i / tin; s = 0.9 + 0.1 * ease_out_back(a); op = min(1, a * 1.6)
-    elif i >= n - tout: a = (i - (n - tout)) / tout; s = 1 - 0.05 * ease_in(a); op = 1 - a
-    else: s = 1; op = 1
-    f = PAN.copy()
-    for r, y in zip(cl["rows"], ROWY):
-        u = (t - r["show"]) * FPS / 8
-        if u <= 0: continue
-        u = min(1, u); v = (t - r["tick"]) * FPS / 7
-        ts_ = 0 if v <= 0 else (ease_out_back(min(1, v), 2.4) if v < 1 else 1)
-        key = (r["text"], round(ts_, 2))
-        if key not in cache: cache[key] = row_img(r, ts_)
-        ri = with_alpha(cache[key], ease_out(u))
-        f.alpha_composite(ri, (int(PX0 - 40 * (1 - ease_out(u))), y - 40))
-    if s != 1:
-        g = f.resize((int(CW * s), int(CHT * s)), Image.LANCZOS); f = Image.new("RGBA", (CW, CHT), (0, 0, 0, 0)); f.alpha_composite(g, ((CW - g.size[0]) // 2, (CHT - g.size[1]) // 2))
-    f = with_alpha(f, op)
-    if abs(t - (cl["rows"][2]["tick"] + 0.4)) < 0.02: f.save(f"{A}/checklist_preview.png")
-    p.stdin.write(f.tobytes())
-p.stdin.close(); p.wait()
-print("checklist", n, "frames")
+# ---------- checklist cards: the three improvements (A3) and the husband's points (H7) ----------
+def card_mov(cl, out, PX0=150, PX1=930, ROWFS=44, preview=None):
+    nr = len(cl["rows"]); S = 2; PY0 = 20; PY1 = 94 + 80 * nr; CW, CHT = FW, PY1 + 26
+    HDR = font("Inter-Black", 32 * S); ROW = font("Inter-Bold", ROWFS * S)
+    def panel():
+        im = Image.new("RGBA", (CW * S, CHT * S), (0, 0, 0, 0))
+        sh = Image.new("L", im.size, 0); ImageDraw.Draw(sh).rounded_rectangle([PX0 * S, (PY0 + 12) * S, PX1 * S, (PY1 + 12) * S], 34 * S, fill=110)
+        im.putalpha(sh.filter(ImageFilter.GaussianBlur(18 * S)))
+        body = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(body)
+        d.rounded_rectangle([PX0 * S, PY0 * S, PX1 * S, PY1 * S], 34 * S, fill=NAVYB + (222,), outline=BLUE + (255,), width=3 * S)
+        im.alpha_composite(body)
+        d = ImageDraw.Draw(im)
+        tx = cl["title"]; sp = 6 * S; x = 540 * S - (HDR.getlength(tx) + sp * (len(tx) - 1)) / 2
+        for ch in tx: d.text((x, 54 * S), ch, font=HDR, fill=BLUE, anchor="lm"); x += HDR.getlength(ch) + sp
+        d.line([(PX0 + 40) * S, 84 * S, (PX1 - 40) * S, 84 * S], fill=(255, 255, 255, 50), width=2 * S)
+        return im.resize((CW, CHT), Image.LANCZOS)
+    PAN = panel()
+    ROWY = [128 + 80 * k for k in range(nr)]
+    def row_img(r, ticked_s):
+        """one row at 2x: icon, text, check badge (empty ring, or filled scaled by ticked_s)"""
+        im = Image.new("RGBA", ((PX1 - PX0) * S, 80 * S), (0, 0, 0, 0)); d = ImageDraw.Draw(im); cy = 40 * S
+        sic = shadowed(ic(r["icon"]), 64 * S); im.alpha_composite(sic, (int(60 * S - sic.size[0] / 2), int(cy - sic.size[1] / 2)))
+        d.text((110 * S, cy), r["text"], font=ROW, fill=(255, 255, 255), anchor="lm")
+        cx = (PX1 - PX0 - 62) * S; R = 24 * S
+        d.ellipse([cx - R, cy - R, cx + R, cy + R], outline=(255, 255, 255, 90), width=3 * S)
+        if ticked_s > 0.01:
+            R2 = R * ticked_s; d.ellipse([cx - R2, cy - R2, cx + R2, cy + R2], fill=BLUE + (255,))
+            k = R2 / 22
+            d.line([(cx - 10 * k, cy + 1 * k), (cx - 3 * k, cy + 8 * k), (cx + 11 * k, cy - 7 * k)], fill=(255, 255, 255), width=max(1, int(5 * k)), joint="curve")
+        return im.resize((im.size[0] // S, im.size[1] // S), Image.LANCZOS)
+    for r in cl["rows"]:
+        tw = ROW.getlength(r["text"]) / S; room = (PX1 - PX0 - 62 - 24 - 14) - 110
+        assert tw <= room, (r["text"], tw, room)
+    n = int(round((cl["b"] - cl["a"]) * FPS)); tin, tout = 9, 7
+    p = writer(f"{A}/{out}", CW, CHT)
+    cache = {}
+    for i in range(n):
+        t = cl["a"] + i / FPS
+        if i < tin: a = i / tin; s = 0.9 + 0.1 * ease_out_back(a); op = min(1, a * 1.6)
+        elif i >= n - tout: a = (i - (n - tout)) / tout; s = 1 - 0.05 * ease_in(a); op = 1 - a
+        else: s = 1; op = 1
+        f = PAN.copy()
+        for r, y in zip(cl["rows"], ROWY):
+            u = (t - r["show"]) * FPS / 8
+            if u <= 0: continue
+            u = min(1, u); v = (t - r["tick"]) * FPS / 7
+            ts_ = 0 if v <= 0 else (ease_out_back(min(1, v), 2.4) if v < 1 else 1)
+            key = (r["text"], round(ts_, 2))
+            if key not in cache: cache[key] = row_img(r, ts_)
+            ri = with_alpha(cache[key], ease_out(u))
+            f.alpha_composite(ri, (int(PX0 - 40 * (1 - ease_out(u))), y - 40))
+        if s != 1:
+            g = f.resize((int(CW * s), int(CHT * s)), Image.LANCZOS); f = Image.new("RGBA", (CW, CHT), (0, 0, 0, 0)); f.alpha_composite(g, ((CW - g.size[0]) // 2, (CHT - g.size[1]) // 2))
+        f = with_alpha(f, op)
+        if preview and abs(t - (cl["rows"][-1]["tick"] + 0.4)) < 0.02: f.save(f"{A}/{preview}")
+        p.stdin.write(f.tobytes())
+    p.stdin.close(); p.wait()
+    print(out, n, "frames")
+card_mov(tl["checklist"], "checklist.mov", preview="checklist_preview.png")
+if "points" in tl: card_mov(tl["points"], "points.mov", PX0=90, PX1=990, ROWFS=42, preview="points_preview.png")
 
 # ---------- B-roll cards (stock clips) ----------
 BW_, BH_ = 1080, 1280; CWD = 900; CHD = int(CWD * BH_ / BW_); CYC = 880

@@ -25,6 +25,9 @@ P = [
                                       # shape mein aana start ho gayi hai. Pehle aisa fluffy sa face tha, fluffy fluffy body thi, woh body bilkul shape mein aati ja rahi hai.
  ("main", "Q6", "D", 56.62, 57.78),   # Aap kya recommend karti hain?
  ("main", "A6", "P", 58.08, 62.10),   # Main sab ko ye recommend karungi ke woh aap ke paas visit karein, apna weight lose karein.
+ ("main", "Q7", "D", 92.40, 97.90),   # Aap ko baqi jo families hain jin ka weight zyada hai, un ke miyan ko kya recommend karenge?
+ ("main", "H7", "H", 100.36, 104.57), # (husband) Apni biwi ko khoobsurat dekhna chahte hain, ya ghar walon ko khoobsurat dekhna chahte hain.
+                                      # His unclear opening (97.95-99.9) and the unclear tail after "hain" ("to ...") are left out.
 ]
 quiet = (DB < -37)
 out = []; o = 0.0

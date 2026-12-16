@@ -1,7 +1,7 @@
-# Weight loss + PCOS patient review: 1-minute reel
+# Weight loss + PCOS patient review reel (with the husband's message)
 
 **File:** `reel/misbahnoor_weightloss_pcos_review_reel.mp4`
-- 1080×1920, 30 fps, 58.6 s, H.264 at 11.5 Mbps.
+- 1080×1920, 30 fps, 68.0 s, H.264 at 10 Mbps (kept under GitHub's 100 MB file limit).
 - AAC 48 kHz, −14 LUFS, −1.5 dBTP.
 
 **Source:** iPhone portrait clip, 107.9 s, HEVC 10-bit HLG HDR.
@@ -25,7 +25,9 @@ Same look as the patient-review reel v3:
 | 0.0–3.3 | hook 1 | Her doubt: "Main yehi soch karti, pata nahi mera weight loss hoga ya nahi". Desaturated with a vignette and a slow push; heartbeat and monitor beeps; boxed text "WEIGHT LOSS / HOGA YA NAHI?" |
 | 3.3–6.1 | hook 2 | White flash and impact, punch-in. Her result: "First month mein mera 5–6 kgs weight lose hua hai". Count-up stat landing on "5–6 KG". |
 | 6.1–53.1 | conversation | Doctor's question, her doubt, the injection's response, the first month, diet + injection, sleep/hormones/cycle checklist, PCOS, family's reaction, her recommendation. |
-| 53.1–58.6 | outro | MNMC logo, services row with 3D icons, address, both phone numbers, "Aaj hi consult karein". |
+| 53.1–58.3 | doctor to the husband | "Aap ko baqi jo families hain jin ka weight zyada hai, un ke miyan ko kya recommend karenge?" Title pill "HUSBAND KA PAIGHAM" with a 3D speech balloon, sub-label "Doosre shohar hazraat ke liye". |
+| 58.3–62.5 | the husband | "Apni biwi ko khoobsurat dekhna chahte hain, ya apne ghar walon ko khoobsurat dekhna chahte hain." Points card "HUSBAND NE KAHA": "Biwi ko khoobsurat dekhna hai?" (3D heart) and "Ghar walon ko bhi?" (3D house), each ticked on his word "khoobsurat". Two-shot of him (back to camera) and the doctor listening. |
+| 62.5–68.0 | outro | MNMC logo, services row with 3D icons, address, both phone numbers, "Aaj hi consult karein". |
 
 ## Edit
 
@@ -39,12 +41,12 @@ Same look as the patient-review reel v3:
 
 **Left out:**
 - A diet-plan exchange (29–31.7 s), because the speech overlaps.
-- The husband's part (87–107 s), because the words could not be confirmed.
+- From the husband's part (87–107 s): an earlier short exchange (88–92 s), his opening words (98–100 s) and the words after his last "hain" (104.6 s on). His voice is low and these words could not be confirmed, so only the sentence that several transcription passes agree on is used.
 - A clipped "MashaAllah" fragment.
 
 ## Graphics
 
-- **Urdu translation** (`urdu.py`): one line at a time in Nastaliq, on a navy bar under the Roman-Urdu captions, for the whole conversation (29 lines).
+- **Urdu translation** (`urdu.py`): one line at a time in Nastaliq, on a navy bar under the Roman-Urdu captions, for the whole conversation (33 lines).
   - Font: Noto Nastaliq Urdu (OFL, `scripts/NOTO_NASTALIQ_OFL.txt`), shaped with raqm/HarfBuzz.
   - Each line starts on its first spoken word.
 - **Layout:** chips sit above the captions (y 1252) so the Urdu bar (y 1525) has the bottom slot.
@@ -60,6 +62,7 @@ Same look as the patient-review reel v3:
 - `clean_voice.py` runs on the whole source before cutting: 75 Hz high-pass, then stationary spectral gating (noisereduce, prop 0.9) with a noise profile taken from the room-tone gaps.
 - Result: room tone −47 → −58 dB, so SNR goes from 20 to 27 dB.
 - Then, in `mix.py`: clarity EQ (cut at 180/380 Hz, lift at 2.9/5.2 kHz), de-esser, 3.5:1 compression.
+- The husband section (doctor's question and his answer) was recorded about 2.5 LU hotter than the rest, so `mix.py` lowers the voice by 2.6 dB from its first frame; short-term loudness then stays within about 1 LU of the rest of the reel.
 
 **Music** (`music.py`): synthesised in numpy, no samples, royalty-free.
 - Hook: drone, ECG beeps, heartbeat, riser.

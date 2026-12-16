@@ -54,6 +54,13 @@ SPEC = [
  ("A6", E, [(49.38, "Main"), (49.52, "sab"), (49.84, "ko"), (49.92, "ye"), (50.04, "recommend"), (50.58, "karungi"), (50.88, "ke"),
             (51.00, "woh"), (51.10, "aap"), (51.32, "ke"), (51.46, "paas"), (51.70, "visit"), (51.92, "karein,"), (52.22, "aur"),
             (52.32, "apna"), (52.56, "weight"), (52.76, "lose"), (53.00, "karein.")]),
+ # doctor to the husband, and the husband's answer: source seconds from whisper word timings of the cut (in context)
+ ("Q7", S, [(92.52, "Aap"), (92.83, "ko"), (93.02, "baqi"), (93.51, "jo"), (93.88, "families"), (94.75, "hain,"), (94.85, "jin"),
+            (95.16, "ka"), (95.23, "weight"), (95.52, "zyada"), (95.80, "hai,"), (95.90, "un"), (96.51, "ke"), (96.70, "miyan"),
+            (96.96, "ko"), (97.08, "kya"), (97.28, "recommend"), (97.61, "karenge?")]),
+ ("H7", S, [(100.44, "Apni"), (100.97, "biwi"), (101.20, "ko"), (101.33, "khoobsurat"), (101.78, "dekhna"), (102.05, "chahte"),
+            (102.43, "hain,"), (102.59, "ya"), (102.87, "apne"), (103.05, "ghar"), (103.38, "walon"), (103.56, "ko"),
+            (103.66, "khoobsurat"), (103.89, "dekhna"), (104.23, "chahte"), (104.47, "hain.")]),
 ]
 out = []
 for lab, mode, ws in SPEC:

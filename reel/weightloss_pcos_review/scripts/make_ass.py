@@ -29,7 +29,7 @@ def at(w, lab, k=0):
     return hits[k]["s"]
 
 KEY = {"weight", "loss", "lose", "5–6", "kgs", "injection", "positive", "diet", "sleep", "hormones", "balance", "regular",
-       "pcos", "change", "shape", "recommend", "visit", "family", "in-laws"}
+       "pcos", "change", "shape", "recommend", "visit", "family", "in-laws", "families", "khoobsurat", "biwi"}
 def norm(w): return w.lower().strip(",.?!")
 def iskey(w): return norm(w) in KEY
 
@@ -193,7 +193,7 @@ chip(at("diet", "A2b"), SEC["A2b"][1] - 0.06, "green_salad", "Diet + Injection")
 chip(at("in-laws", "A5") - 0.10, at("aap", "A5") - 0.05, "house", "Family ne change dekha")
 chip(at("woh", "A5", 0) - 0.05, SEC["A5"][1] - 0.06, "sparkles", "Body shape mein aa rahi hai")
 chip(at("recommend", "A6") - 0.10, at("visit", "A6") - 0.12, "sports_medal", "Sab ko recommend karungi")
-chip(at("visit", "A6") - 0.05, END - 0.05, "round_pushpin", "Ali Town Station, Raiwind Road", check=False)
+chip(at("visit", "A6") - 0.05, SEC["A6"][1] - 0.06, "round_pushpin", "Ali Town Station, Raiwind Road", check=False)
 
 # ---------- B-roll (stock clips as a card over their own blurred copy) and the clinic photo ----------
 def broll(file, a, b, cue=None):
@@ -202,7 +202,7 @@ broll("b_scale.mp4", SEC["Q2"][0], SEC["Q2"][1])                    # "Aur kitna
 broll("b_food.mp4", SEC["A2b"][0], SEC["A2b"][1])                   # "Diet se bhi, injection se bhi."
 broll("b_tape.mp4", at("aap", "A5") - 0.02, at("pehle", "A5") - 0.05)   # "aap ki body shape mein aana start ho gayi hai"
 CA = at("visit", "A6") - 0.10
-tl["cards"].append(dict(file="c_ext.mov", img="A.png", a=round(CA, 3), b=round(END, 3), cw=640, cy=800, pan=[0, 0])); tl["whoosh"].append(CA - 0.30)
+tl["cards"].append(dict(file="c_ext.mov", img="A.png", a=round(CA, 3), b=round(SEC["A6"][1], 3), cw=640, cy=800, pan=[0, 0])); tl["whoosh"].append(CA - 0.30)
 
 # ---------- checklist (A3): three improvements ticked as she says them ----------
 A3a, A3b = SEC["A3"]
@@ -224,6 +224,23 @@ sub = "Is wajah se cycle irregular tha"; sfs = 40; sw = int(text_w(sub, "Inter-B
 ev.append(f"Dialogue: 6,{ts(SUBT)},{ts(PB)},G,,0,0,0,,{{\\an7\\pos(0,0)\\c&HF4F7F6&\\alpha&H08&\\fad(180,200)\\org(540,722)\\fscx80\\fscy80\\t(0,160,\\fscx100\\fscy100)\\p1}}{rr(sx,694,sw,68,34)}{{\\p0}}")
 ev.append(f"Dialogue: 7,{ts(SUBT)},{ts(PB)},T,,0,0,0,,{{\\an5\\pos(540,729)\\fnInter\\b1\\fs{sfs}\\c&H3A1B0E&\\shad0\\fad(180,200)}}{sub}")
 tl["tick"] += [PA + 0.10]; tl["ding"].append(PL); tl["pop"].append(SUBT)
+
+# ---------- the husband (Q7 / H7): the doctor asks him, his answer as a points card ----------
+Q7a, Q7b = SEC["Q7"]; H7a, H7b = SEC["H7"]
+flash(Q7a, "&H70&", 220); tl["leaks"].append(Q7a); tl["whoosh"].append(Q7a - 0.30)
+TA, TB = Q7a + 0.10, Q7b - 0.12
+title = "HUSBAND KA PAIGHAM"; tfs = 48
+tw_ = int(text_w(title, "Inter-Black", tfs)); pw = 96 + 22 + tw_ + 48; px = 540 - pw // 2; py = 338
+ev.append(f"Dialogue: 6,{ts(TA)},{ts(TB)},G,,0,0,0,,{{\\an7\\pos(0,0)\\c{NAVY2}\\alpha&H18&\\bord3\\3c{BLUE}\\fad(200,220)\\org(540,{py+48})\\fscx70\\fscy70\\t(0,180,\\fscx103\\fscy103)\\t(180,280,\\fscx100\\fscy100)\\p1}}{rr(px,py,pw,96,48)}{{\\p0}}")
+ev.append(f"Dialogue: 7,{ts(TA+0.10)},{ts(TB)},T,,0,0,0,,{{\\an4\\pos({px+96+22},{py+50})\\fs{tfs}\\shad0\\fad(200,220)}}{title}")
+icon("speech_balloon", TA + 0.05, TB, px + 54, py + 48, 92)
+label(TA + 0.35, TB, py + 146, "Doosre shohar hazraat ke liye", 38, 1, face="Inter-SemiBold", fad="220,220")
+tl["pop"] += [TA + 0.05, TA + 0.35]
+tl["points"] = dict(a=round(H7a + 0.05, 3), b=round(H7b - 0.06, 3), y=300, title="HUSBAND NE KAHA", rows=[
+    dict(icon="red_heart", text="Biwi ko khoobsurat dekhna hai?", show=at("apni", "H7") - 0.10, tick=at("khoobsurat", "H7", 0)),
+    dict(icon="house", text="Ghar walon ko bhi?", show=at("ya", "H7") - 0.05, tick=at("khoobsurat", "H7", 1))])
+tl["whoosh"].append(H7a - 0.25)
+for r in tl["points"]["rows"]: tl["tick"].append(r["show"]); tl["ding"].append(r["tick"])
 
 # ---------- end card (outro) ----------
 E0 = END
